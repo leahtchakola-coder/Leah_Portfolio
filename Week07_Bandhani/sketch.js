@@ -1,6 +1,6 @@
-/* DM3008 Generative Art — Week 7: Cybernetics & Emergence
- * Project: "Bandhani"
- * Author: YOUR NAME, 2026
+/* DM3008 Generative Art - Week 7: Cybernetics & Emergence
+ * Project: Bandhani
+ * Author: Leah Chakola, 2026
  *
  * Inspired by bandhani, the tie-dye craft from Gujarat and Rajasthan
  * where tiny points of cloth are tied off before dyeing, leaving
