@@ -1,4 +1,4 @@
-/* DM3008 Generative Art — Week 6: Autonomous Agents
+/* DM3008 Generative Art - Week 6: Autonomous Agents
  * Project: Bloom
  * Author: Leah Chakola, 2026
  *
@@ -22,7 +22,7 @@
  * Based on the Week 6 Game of Life template by Ashley Hi (2026).
  */
 
-const CELL = 10;
+const CELL = 10; // size of each grid cell in pixels
 let cols, rows, grid;
 
 function setup() {
@@ -32,6 +32,7 @@ function setup() {
   newFlower();
 }
 
+// creates an empty grid; each value is a cell's age (0 = dead)
 function makeGrid() {
   const g = new Array(cols);
   for (let x = 0; x < cols; x++) g[x] = new Array(rows).fill(0);
@@ -55,11 +56,12 @@ function newFlower() {
     for (let y = c - 6; y < c; y++) if (random() < 0.4) plant(x, y);
 }
 
+// counts living neighbours around a cell; edges wrap around
 function countNeighbors(x, y) {
   let n = 0;
   for (let dx = -1; dx <= 1; dx++) {
     for (let dy = -1; dy <= 1; dy++) {
-      if (dx === 0 && dy === 0) continue;
+      if (dx === 0 && dy === 0) continue; // skip the cell itself
       const nx = (x + dx + cols) % cols;
       const ny = (y + dy + rows) % rows;
       if (grid[nx][ny] > 0) n++;
@@ -68,6 +70,7 @@ function countNeighbors(x, y) {
   return n;
 }
 
+// applies Conway's rules to make the next generation
 function stepGrid() {
   const next = makeGrid();
   for (let x = 0; x < cols; x++) {
@@ -82,13 +85,14 @@ function stepGrid() {
 }
 
 function draw() {
-  background(20, 45, 30);
-  if (frameCount % 6 === 0) stepGrid();
+  background(20, 45, 30); // dark green
+  if (frameCount % 6 === 0) stepGrid(); // a new generation every 6 frames
 
+  // draw every living cell as a dot
   noStroke();
   for (let x = 0; x < cols; x++) {
     for (let y = 0; y < rows; y++) {
-      const age = min(grid[x][y], 10);
+      const age = min(grid[x][y], 10); // stop changing after 10 generations
       if (age > 0) {
         // older cells = bigger and more golden
         fill(255, map(age, 1, 10, 240, 190), map(age, 1, 10, 150, 40));
@@ -98,6 +102,7 @@ function draw() {
   }
 }
 
+// clicking or dragging plants a cell (and its mirror copies)
 function mousePressed() {
   plant(floor(mouseX / CELL), floor(mouseY / CELL));
 }
@@ -106,6 +111,7 @@ function mouseDragged() {
   plant(floor(mouseX / CELL), floor(mouseY / CELL));
 }
 
+// R starts a new flower
 function keyPressed() {
   if (key === "r" || key === "R") newFlower();
 }
