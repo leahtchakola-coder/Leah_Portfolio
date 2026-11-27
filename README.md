@@ -8,7 +8,7 @@ Three generative artworks made in p5.js, developed from the weekly assignments o
 | 6 | [Bloom](Week06_Bloom) | Autonomous agents: cellular automata |
 | 7 | [Bandhani](Week07_Bandhani) | Cybernetics and emergence: feedback loops |
 
-Each folder contains the code (`code/`), a demonstration image or video (`documentation/`), and a README explaining the concept, the techniques used, and what I changed from the original template.
+Each folder contains the code , a demonstration image and video , and a README explaining the concept, the techniques used, and what I changed from the original template.
 
 To run a sketch, open `code/index.html` in a browser, or paste `sketch.js` into the p5.js web editor.
 
